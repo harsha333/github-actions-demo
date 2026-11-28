@@ -1,0 +1,16 @@
+name: Testing workflow variables
+on:
+  workflow_dispatch
+env:
+  cloud: google_cloud
+jobs:
+  greeting_job:
+    runs-on: ubuntu-latest
+    env:
+      greeting: hello
+    steps:
+      - name: "Say Hello"
+        run: echo "$greeting $firstname is using $cloud"
+        env:
+          firstname: harsha
+    
